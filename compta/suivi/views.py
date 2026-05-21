@@ -115,8 +115,6 @@ def connexion(request):
 
 @user_passes_test(est_cadre)
 
-
-
 def creer_utilisateur(request):
 
     if request.method == "POST":

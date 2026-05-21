@@ -18,26 +18,19 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Inter', system-ui, sans-serif; background-color: var(--bg); color: var(--text-dark); }
 
-        /* HEADER FINTECH */
-        header {
-            background: var(--primary);
-            color: white;
-            padding: 1rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-        }
-
-        .logo-fintech { font-weight: 900; font-size: 1.4rem; letter-spacing: 1px; }
-
-        /* HAMBURGER & NAV */
-        .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 4px; }
-        .hamburger span { width: 22px; height: 2px; background: white; }
-
-        .nav-links { display: flex; gap: 10px; }
-        .nav-links a { color: white; text-decoration: none; font-size: 0.85rem; padding: 8px 12px; border-radius: 6px; transition: 0.3s; }
-        .nav-links a:hover { background: var(--secondary); }
+        /* NAVBAR */
+        header { background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%); color: white; padding: 0.6rem 1rem; position: sticky; top: 0; z-index: 1000; box-shadow: 0 6px 18px rgba(37,99,235,0.12); border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 1rem; justify-content: space-between; }
+        .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: 1px; color: white; text-decoration: none; display: inline-block; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,0.06); }
+        .nav-links { display: flex; gap: 10px; align-items: center; flex: 1; justify-content: center; }
+        .nav-links a { color: white; text-decoration: none; font-size: 0.9rem; padding: 8px 14px; border-radius: 10px; transition: 0.18s; background: transparent; }
+        .nav-links a:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+        .actions { display: flex; gap: 12px; align-items: center; }
+        .avatar-sm { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.15); color: white; display:flex; align-items:center; justify-content:center; font-weight:700; }
+        .user-info-inline { display:flex; align-items:center; gap:8px; }
+        .username { color: rgba(255,255,255,0.95); font-weight:600; margin-left:8px; font-size:0.9rem; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; margin-left: 8px; }
+        .hamburger span { width: 22px; height: 2px; background: white; border-radius: 2px; display:block; }
 
         /* MESSAGES DJANGO */
         .messages { list-style: none; padding: 1rem; max-width: 1100px; margin: 0 auto; }
@@ -120,24 +113,36 @@
 <body>
 
 <header>
-    <div class="logo-fintech">FINTECH</div>
-    <div class="hamburger" id="hamb"><span></span><span></span><span></span></div>
-    <nav class="nav-links" id="menu">
-            {% if user.is_cadre %}
+    <div class="nav-container">
+        <a href="/" class="logo">FINTECH</a>
+        <nav class="nav-links" id="menu">
+            <a href="{% url 'gestionstock' %}">Gestion stock</a>
+            <a href="{% url 'vente' %}">Ventes</a>
+            {% if user.is_cadre  %}
                 <a href="{% url 'dashboard' %}">Dashboard</a>
                 <a href="{% url 'creer_utilisateur'%}">Créer un utilisateur</a>
                 <a href="{% url 'modifier_statut' user.id %}">Gestion des rôles</a>
             {% endif %}
-        
-            <a href="{% url 'gestionstock' %}">Gestion stock</a>
-            
-           
             {% if user.is_cadre or user.is_comptable %}
                 <a href="{% url 'rapport' %}">Rapport</a>
                 <a href="{% url 'dette' %}">Dette</a>
                 <a href="{% url 'detteinterne' %}">Dette interne</a>
             {% endif %}
         </nav>
+        <div class="actions">
+            <div class="user-info-inline" title="{{ user.get_full_name|default:user.username }}">
+                <div class="avatar-sm">{{ user.username|slice:":1"|upper }}</div>
+                <div class="username">
+                    {% if user.is_authenticated %}
+                        {{ user.first_name|default:user.username|capfirst }}
+                    {% else %}
+                        Invité
+                    {% endif %}
+                </div>
+            </div>
+            <div id="hamb" class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </div>
 </header>
 
 <div class="container">
