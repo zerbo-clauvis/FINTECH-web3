@@ -78,17 +78,17 @@
 
 <header>
     <div class="nav-container">
-        <a href="/" class="logo">FINTECH</a>
+        <a href="/" class="logo">EVORA</a>
         <nav class="nav-links" id="menu">
             {% if user.is_cadre %}
                 <a href="{% url 'dashboard' %}">Dashboard</a>
-                <a href="{% url 'modifier_statut' user.id %}">Gestion des Rôles</a>
+                <!-- <a href="{% url 'modifier_statut' user.id %}">Gestion des Rôles</a> -->
             {% endif %}
             <a href="{% url 'gestionstock' %}">Stock</a>
             <a href="{% url 'connexion' %}">Deconnexion</a>
             {% if user.is_cadre or user.is_comptable %}
                 <a href="{% url 'rapport' %}">Rapport</a>
-                <a href="{% url 'detteinterne' %}">Interne</a>
+                <a href="{% url 'detteinterne' %}">Dette Interne</a>
                 <a href="{% url 'tresorerie' %}">Trésorerie</a>
                 <a href="{% url 'dette' %}">Dette</a>
             {% endif %}

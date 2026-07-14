@@ -192,38 +192,8 @@
     </style>
 </head>
 <body>
-<header>
-    <div class="nav-container">
-        <a href="/" class="logo">FINTECH</a>
-        <nav class="nav-links" id="menu">
-            <a href="{% url 'gestionstock' %}">Gestion stock</a>
-            <a href="{% url 'vente' %}">Ventes</a>
-            {% if user.is_cadre  %}
-                <a href="{% url 'dashboard' %}">Dashboard</a>
-                <a href="{% url 'creer_utilisateur'%}">Créer un utilisateur</a>
-                <a href="{% url 'modifier_statut' user.id %}">Gestion des rôles</a>
-            {% endif %}
-            {% if user.is_cadre or user.is_comptable %}
-                <a href="{% url 'rapport' %}">Rapport</a>
-                <a href="{% url 'dette' %}">Dette</a>
-                <a href="{% url 'detteinterne' %}">Dette interne</a>
-            {% endif %}
-        </nav>
-        <div class="actions">
-            <div class="user-info-inline" title="{{ user.get_full_name|default:user.username }}">
-                <div class="avatar-sm">{{ user.username|slice:":1"|upper }}</div>
-                <div class="username">
-                    {% if user.is_authenticated %}
-                        {{ user.first_name|default:user.username|capfirst }}
-                    {% else %}
-                        Invité
-                    {% endif %}
-                </div>
-            </div>
-            <div id="hamb" class="hamburger"><span></span><span></span><span></span></div>
-        </div>
-    </div>
-</header>
+
+
 
 <div class="container">
     <div class="card">
@@ -267,7 +237,7 @@
                 </fieldset>
 
                 <button type="submit">
-                    ✨ Créer l'entreprise et le compte administrateur
+                    ✨ Créer l'entreprise et le compte administration
                 </button>
             </form>
 

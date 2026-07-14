@@ -82,14 +82,14 @@
 
 <header>
     <div class="nav-container">
-        <a href="/" class="logo">FINTECH</a>
+        <a href="/" class="logo">EVORA</a>
         <nav class="nav-links" id="menu">
             <a href="{% url 'gestionstock' %}">Gestion stock</a>
             <a href="{% url 'vente' %}">Ventes</a>
             {% if user.is_cadre  %}
                 <a href="{% url 'dashboard' %}">Dashboard</a>
-                <a href="{% url 'creer_utilisateur'%}">Créer un utilisateur</a>
-                <a href="{% url 'modifier_statut' user.id %}">Gestion des rôles</a>
+                <!-- <a href="{% url 'creer_utilisateur'%}">Créer un utilisateur</a> -->
+                <!-- <a href="{% url 'modifier_statut' user.id %}">Gestion des rôles</a> -->
             {% endif %}
             {% if user.is_cadre or user.is_comptable %}
                 <a href="{% url 'rapport' %}">Rapport</a>
